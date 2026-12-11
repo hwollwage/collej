@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Network Security Configuration (addresses OWASP M5 – Insecure Communication).
+
+  Rules applied:
+  1. Cleartext (HTTP) traffic is disabled for all domains.
+  2. The system trust store is used for all HTTPS connections.
+     For certificate pinning, add a <pin-set> block under the target domain.
+  3. Debug overrides are intentionally absent so test builds behave the same
+     as release builds for TLS validation.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <!-- Trust only the system CA store; do not add user-installed CAs -->
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <!--
+      To add certificate pinning for a specific domain, uncomment and adapt:
+
+      <domain-config>
+          <domain includeSubdomains="true">api.example.ac.id</domain>
+          <pin-set expiration="2026-12-31">
+              <pin digest="SHA-256">REPLACE_WITH_REAL_BASE64_PIN==</pin>
+              <!- - Backup pin; must be from a different key - ->
+              <pin digest="SHA-256">REPLACE_WITH_BACKUP_BASE64_PIN==</pin>
+          </pin-set>
+      </domain-config>
+    -->
+</network-security-config>
