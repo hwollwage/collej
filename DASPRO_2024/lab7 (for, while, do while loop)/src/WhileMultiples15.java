@@ -1,0 +1,31 @@
+import java.util.Scanner;
+
+public class WhileMultiples15 {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        int multiple, sum = 0, counter = 0, i = 1;
+
+        System.out.print("Input the multiple: ");
+        multiple = input.nextInt();
+
+        while (i <= 50) {
+            if (i % multiple == 0) {
+                sum += i;
+                counter++;
+            }
+            i++;
+        }
+
+        System.out.printf("There are %d numbers that are multiples of %d in the range 1 to 50.\n", counter, multiple);
+        System.out.printf("The sum of all multiples of %d in the range 1 to 50 is %d.\n", multiple, sum);
+
+        if (counter > 0) {
+            double average = (double) sum / counter;
+            System.out.printf("The average of the multiples of %d is %.2f.\n", multiple, average);
+        } else {
+            System.out.println("No multiples found.");
+        }
+
+        input.close();
+    }
+}
